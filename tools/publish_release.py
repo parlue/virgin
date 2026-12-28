@@ -1,5 +1,5 @@
 """Publish a prepared Virgin release. Credentials stay inside this process."""
-import argparse, hashlib, json, os, subprocess, urllib.request
+import argparse, hashlib, json, os, subprocess, tempfile, urllib.request
 from pathlib import Path
 
 p = argparse.ArgumentParser()
@@ -9,6 +9,7 @@ p.add_argument('--commit', required=True)
 p.add_argument('--notes', type=Path, required=True)
 p.add_argument('--prerelease', action='store_true')
 p.add_argument('--make-latest', choices=['true', 'false'], default='true')
+p.add_argument('--transport', choices=['urllib', 'curl'], default='urllib')
 args = p.parse_args()
 archive = args.archive.resolve()
 checksum = archive.with_suffix(archive.suffix + '.sha256')
@@ -19,8 +20,33 @@ result = subprocess.run(['git', 'credential', 'fill'], input='protocol=https\nho
 credential = dict(line.split('=', 1) for line in result.stdout.splitlines() if '=' in line)
 token = credential['password']
 base = 'https://api.github.com/repos/parlue/virgin'
-def request(url, data=None, content_type='application/json'):
-    req = urllib.request.Request(url, data=data, headers={'Authorization': 'Bearer '+token, 'Accept': 'application/vnd.github+json', 'Content-Type': content_type})
+def request(url, data=None, content_type='application/json', method=None):
+    if args.transport == 'curl':
+        # Windows curl uses the OS certificate store. Keep verification enabled;
+        # send credentials through stdin, never command-line arguments or disk.
+        temp_dir = Path(__file__).resolve().parents[1] / 'build/publish-http'
+        temp_dir.mkdir(parents=True, exist_ok=True)
+        payload = None
+        try:
+            config = ['url = '+json.dumps(url),
+                      'header = '+json.dumps('Authorization: Bearer '+token),
+                      'header = "Accept: application/vnd.github+json"',
+                      'header = '+json.dumps('Content-Type: '+content_type)]
+            if method:
+                config.append('request = '+json.dumps(method))
+            if data is not None:
+                with tempfile.NamedTemporaryFile(dir=temp_dir, delete=False) as f:
+                    f.write(data)
+                    payload = Path(f.name)
+                config.append('data-binary = '+json.dumps('@'+payload.as_posix()))
+            r = subprocess.run(['curl.exe', '--silent', '--show-error', '--fail-with-body',
+                                '--config', '-'], input='\n'.join(config),
+                               capture_output=True, text=True, timeout=180, check=True)
+            return json.loads(r.stdout)
+        finally:
+            if payload is not None:
+                payload.unlink(missing_ok=True)
+    req = urllib.request.Request(url, data=data, method=method, headers={'Authorization': 'Bearer '+token, 'Accept': 'application/vnd.github+json', 'Content-Type': content_type})
     with urllib.request.urlopen(req, timeout=180) as response:
         return json.load(response)
 releases = request(base+'/releases')
@@ -33,9 +59,8 @@ assert release['target_commitish'] == args.commit, 'Draft targets a different co
 assert not release['assets'], 'Existing assets: inspect before retrying'
 for path in [archive, checksum]:
     request(release['upload_url'].split('{')[0]+'?name='+path.name, path.read_bytes(), 'application/octet-stream')
-req = urllib.request.Request(base+'/releases/'+str(release['id']), data=json.dumps({'draft':False, 'make_latest':args.make_latest}).encode(), method='PATCH', headers={'Authorization':'Bearer '+token, 'Content-Type':'application/json'})
-with urllib.request.urlopen(req, timeout=30) as response:
-    published = json.load(response)
+published = request(base+'/releases/'+str(release['id']),
+                    json.dumps({'draft':False, 'make_latest':args.make_latest}).encode(), method='PATCH')
 print(published['html_url'])
 for asset in published['assets']:
     print(asset['browser_download_url'])
