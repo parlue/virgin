@@ -49,7 +49,7 @@ int               g_threads = 0;   // 0 = automatic (see threadCount())
 // same time, so the automatic default is worth having - a fixed default of 1
 // would leave the whole gain on the table unless the GUI sets the option.
 int defaultThreads() {
-#ifdef VIRGIN_EMBEDDED
+#if defined(VIRGIN_EMBEDDED) || defined(VIRGIN_PHOENIX)
     return 1;
 #else
     const unsigned cores = std::thread::hardware_concurrency();
@@ -1144,7 +1144,9 @@ void setThreads(int n) {
 #ifdef VIRGIN_EMBEDDED
     (void)n; g_threads = 1;
 #else
-#ifdef VIRGIN_WASM
+#if defined(VIRGIN_PHOENIX)
+    g_threads = std::clamp(n, 0, 2);
+#elif defined(VIRGIN_WASM)
     g_threads = std::clamp(n, 0, 4); // Fixed prewarmed browser worker pool.
 #else
     g_threads = std::clamp(n, 0, 64);

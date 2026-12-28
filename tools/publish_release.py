@@ -7,6 +7,8 @@ p.add_argument('version')
 p.add_argument('archive', type=Path)
 p.add_argument('--commit', required=True)
 p.add_argument('--notes', type=Path, required=True)
+p.add_argument('--prerelease', action='store_true')
+p.add_argument('--make-latest', choices=['true', 'false'], default='true')
 args = p.parse_args()
 archive = args.archive.resolve()
 checksum = archive.with_suffix(archive.suffix + '.sha256')
@@ -25,12 +27,13 @@ releases = request(base+'/releases')
 tag = 'v'+args.version
 release = next((r for r in releases if r['tag_name'] == tag), None)
 if release is None:
-    release = request(base+'/releases', json.dumps({'tag_name':tag, 'target_commitish':args.commit, 'name':'Virgin '+args.version+' Beta', 'body':args.notes.read_text(encoding='utf-8'), 'draft':True, 'prerelease':False}).encode())
+    release = request(base+'/releases', json.dumps({'tag_name':tag, 'target_commitish':args.commit, 'name':'Virgin '+args.version+' Beta', 'body':args.notes.read_text(encoding='utf-8'), 'draft':True, 'prerelease':args.prerelease}).encode())
 assert release['draft'], 'Existing published release: refusing to overwrite'
+assert release['target_commitish'] == args.commit, 'Draft targets a different commit'
 assert not release['assets'], 'Existing assets: inspect before retrying'
 for path in [archive, checksum]:
     request(release['upload_url'].split('{')[0]+'?name='+path.name, path.read_bytes(), 'application/octet-stream')
-req = urllib.request.Request(base+'/releases/'+str(release['id']), data=json.dumps({'draft':False, 'make_latest':'true'}).encode(), method='PATCH', headers={'Authorization':'Bearer '+token, 'Content-Type':'application/json'})
+req = urllib.request.Request(base+'/releases/'+str(release['id']), data=json.dumps({'draft':False, 'make_latest':args.make_latest}).encode(), method='PATCH', headers={'Authorization':'Bearer '+token, 'Content-Type':'application/json'})
 with urllib.request.urlopen(req, timeout=30) as response:
     published = json.load(response)
 print(published['html_url'])

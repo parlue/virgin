@@ -1,5 +1,11 @@
 # Virgin - UCI Schachengine mit Stil-Bots
 
+**Mephisto Phoenix (Gen1/Gen2): [0.8.7-phoenix.1 Beta herunterladen](https://github.com/parlue/virgin/releases/download/v0.8.7-phoenix.1/Virgin-0.8.7-phoenix.1.zip)**
+([SHA-256](https://github.com/parlue/virgin/releases/download/v0.8.7-phoenix.1/Virgin-0.8.7-phoenix.1.zip.sha256), [Anleitung und Pruefstand](phoenix/README.txt)).
+ARM32, Adaptive als Standard, 215 benannte Bots. Kurzer Gen1-Spieltest;
+neue Namenslisten und Gen2 noch nicht am Geraet bestaetigt.
+
+
 Entwicklungskandidat: **Virgin 0.8.7 Beta** - [Release-Details](docs/RELEASE_0.8.7.md). Dateien: `dist/virgin-0.8.7-20261120/`.
 
 C++20-UCI-Engine, gebaut für **Bots**: aus Stärkestufe x Spielstil entstehen

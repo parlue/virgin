@@ -1,0 +1,35 @@
+{
+  "status": "PASS",
+  "host_only": true,
+  "profiles": 215,
+  "groups": [
+    {
+      "name": "Bot_Beginner",
+      "bots": 35
+    },
+    {
+      "name": "Bot_Fortgeschritten",
+      "bots": 40
+    },
+    {
+      "name": "Bot_Vereinsspieler",
+      "bots": 40
+    },
+    {
+      "name": "Bot_Amateur",
+      "bots": 40
+    },
+    {
+      "name": "Bot_Profi",
+      "bots": 60
+    }
+  ],
+  "checks": [
+    "Real catalog display names",
+    "Every named bot selection",
+    "Adaptive defaults survive placeholder transmission",
+    "Return to Adaptive",
+    "Perft 197281"
+  ],
+  "hardware_tested": false
+}

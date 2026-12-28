@@ -147,7 +147,9 @@ void registerOptions() {
     addOption({"HashKiB", "spin", std::to_string(VIRGIN_EMBEDDED_HASH_KIB),
                std::to_string(VIRGIN_EMBEDDED_HASH_KIB), 16, VIRGIN_EMBEDDED_HASH_KIB, -1, {}});
 #else
-#ifdef VIRGIN_WASM
+#if defined(VIRGIN_PHOENIX)
+    addOption({"Hash", "spin", "32", "32", 1, 1024, -1, {}});
+#elif defined(VIRGIN_WASM)
     addOption({"Hash", "spin", "32", "32", 1, 256, -1, {}});
 #else
     addOption({"Hash", "spin", "32", "32", 1, 4096, -1, {}});
@@ -159,6 +161,8 @@ void registerOptions() {
                std::to_string(threadCount()).c_str(), 0,
 #ifdef VIRGIN_EMBEDDED
                1,
+#elif defined(VIRGIN_PHOENIX)
+               2,
 #elif defined(VIRGIN_WASM)
                4,
 #else
@@ -168,7 +172,11 @@ void registerOptions() {
 #ifndef VIRGIN_CORE2
     addOption({"MultiPV", "spin", "1", "1", 1, 5, -1, {}});
 #endif
+#ifdef VIRGIN_PHOENIX
+    addOption({"Adaptive", "check", "true", "false", 0, 0, -1, {}});
+#else
     addOption({"Adaptive", "check", "false", "false", 0, 0, -1, {}});
+#endif
     addOption({"OwnBook", "check", "true", "true", 0, 0, -1, {}});
     addOption({"LivePerformance", "check", "false", "false", 0, 0, -1, {}});
     addOption({"Ponder", "check", "false", "false", 0, 0, -1, {}});
@@ -181,7 +189,13 @@ void registerOptions() {
     addOption({"Style", "combo", "Normal", "Normal", 0, 0, -1,
                {"Fortress", "Stone", "Normal", "Fire", "Thunder"}});
     addOption({"Boldness", "spin", "30", "30", 10, 50, -1, {}});
+#ifdef VIRGIN_PHOENIX
+    addOption({"Bot", "combo", "Adaptive", "Adaptive", 0, 0, -1, {"Adaptive"}});
+    for (const char* group : {"Bot_Beginner", "Bot_Fortgeschritten", "Bot_Vereinsspieler", "Bot_Amateur", "Bot_Profi"})
+        addOption({group, "combo", "Auswahl", "Auswahl", 0, 0, -1, {"Auswahl"}});
+#else
     addOption({"Bot", "string", "<empty>", "<empty>", 0, 0, -1, {}});
+#endif
     addOption({"WeightsFile", "string", "<empty>", "<empty>", 0, 0, -1, {}});
     addOption({"Clear Hash", "button", "", "", 0, 0, -1, {}});
     addOption({"ReloadWeights", "button", "", "", 0, 0, -1, {}});
@@ -450,6 +464,9 @@ void cmdSetOption(std::istringstream& is) {
             return;
         }
         setAdaptive(value == "true");
+#ifdef VIRGIN_PHOENIX
+        if (value == "true") for (const char* group : {"Bot_Beginner", "Bot_Fortgeschritten", "Bot_Vereinsspieler", "Bot_Amateur", "Bot_Profi"}) findOption(group)->value = "Auswahl";
+#endif
         return;
     }
 #ifndef VIRGIN_CORE2
@@ -457,6 +474,38 @@ void cmdSetOption(std::istringstream& is) {
         g_moveOverhead = std::clamp(std::atoi(value.c_str()),0,5000);
         o->value = std::to_string(g_moveOverhead);
         for (auto& saved : g_savedOptions) if (saved.name==name) saved.value=o->value;
+        return;
+    }
+#endif
+#ifdef VIRGIN_PHOENIX
+    if (name.rfind("Bot_", 0) == 0) {
+        if (value == "Auswahl") return; // Default transmission must keep Adaptive active.
+        if (std::find(o->vars.begin(), o->vars.end(), value) == o->vars.end()) return;
+        const BotInfo* selected = nullptr;
+        for (const BotInfo& b : g_bots) if (b.display == value) { selected = &b; break; }
+        if (!selected) return;
+        const std::string id = selected->id;
+        setAdaptive(false); // Restores g_options: reacquire all option pointers.
+        TT.clear(); restartPerformanceProfile();
+        uciSetBot(id);
+        for (const char* group : {"Bot_Beginner", "Bot_Fortgeschritten", "Bot_Vereinsspieler", "Bot_Amateur", "Bot_Profi"})
+            findOption(group)->value = group == name ? value : "Auswahl";
+        findOption("Bot")->value = id;
+        return;
+    }
+    if (name == "Bot") {
+        if (value == "Adaptive") {
+            setAdaptive(true);
+        } else {
+            if (!findBot(value)) {
+                uciOutput() << "info string unknown Phoenix bot " << value << std::endl;
+                return;
+            }
+            setAdaptive(false); // Restores g_options; do not reuse o afterwards.
+            TT.clear(); restartPerformanceProfile();
+            uciSetBot(value);
+        }
+        findOption("Bot")->value = value;
         return;
     }
 #endif
@@ -484,7 +533,9 @@ void cmdSetOption(std::istringstream& is) {
         TT.resizeKiB(size_t(std::clamp(std::atoi(value.c_str()), 16, VIRGIN_EMBEDDED_HASH_KIB)));
 #endif
     } else if (name == "Hash") {
-#ifdef VIRGIN_WASM
+#if defined(VIRGIN_PHOENIX)
+        TT.resize(size_t(std::clamp(std::atoi(value.c_str()), 1, 1024)));
+#elif defined(VIRGIN_WASM)
         TT.resize(size_t(std::clamp(std::atoi(value.c_str()), 1, 256)));
 #else
         TT.resize(size_t(std::max(1, std::atoi(value.c_str()))));
@@ -888,6 +939,16 @@ void uciInit(int argc, char** argv) {
     }
 
     loadBots();
+#ifdef VIRGIN_PHOENIX
+    if (Option* bot = findOption("Bot"))
+        for (const BotInfo& b : g_bots) {
+            bot->vars.push_back(b.id);
+            const char* group = b.elo <= 1000 ? "Bot_Beginner" : b.elo <= 1400 ? "Bot_Fortgeschritten"
+                : b.elo <= 1800 ? "Bot_Vereinsspieler" : b.elo <= 2200 ? "Bot_Amateur" : "Bot_Profi";
+            findOption(group)->vars.push_back(b.display);
+        }
+    setAdaptive(true);
+#endif
 #ifdef VIRGIN_EMBEDDED
     g_embeddedWorker.start([] {}); // reserve stack before announcing readiness
     g_embeddedWorker.wait();
@@ -1020,6 +1081,10 @@ int uciRun(std::istream& input, std::ostream& output) {
                 if (name != "Adaptive" && name != "LivePerformance" && name != "OwnBook"
 #ifndef VIRGIN_CORE2
                     && name != "Move Overhead"
+#ifdef VIRGIN_PHOENIX
+                    && name != "Bot"
+                    && name.rfind("Bot_", 0) != 0
+#endif
 #endif
                    ) {
                     const UciOutputGuard outputGuard;

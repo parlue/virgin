@@ -1,0 +1,984 @@
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+id name Virgin 0.8.7
+id author Dirk D. Sommerfeld
+option name Hash type spin default 32 min 1 max 1024
+option name Threads type spin default 1 min 0 max 2
+option name MultiPV type spin default 1 min 1 max 5
+option name Adaptive type check default true
+option name OwnBook type check default true
+option name LivePerformance type check default false
+option name Ponder type check default false
+option name Move Overhead type spin default 50 min 0 max 5000
+option name UCI_LimitStrength type check default false
+option name UCI_Elo type spin default 2800 min 700 max 3000
+option name Style type combo default Normal var Fortress var Stone var Normal var Fire var Thunder
+option name Boldness type spin default 30 min 10 max 50
+option name Bot type combo default Adaptive var Adaptive var v700-fortress var v700-stone var v700-normal var v700-fire var v700-thunder var v750-fortress var v750-stone var v750-normal var v750-fire var v750-thunder var v800-fortress var v800-stone var v800-normal var v800-fire var v800-thunder var v850-fortress var v850-stone var v850-normal var v850-fire var v850-thunder var v900-fortress var v900-stone var v900-normal var v900-fire var v900-thunder var v950-fortress var v950-stone var v950-normal var v950-fire var v950-thunder var v1000-fortress var v1000-stone var v1000-normal var v1000-fire var v1000-thunder var v1050-fortress var v1050-stone var v1050-normal var v1050-fire var v1050-thunder var v1100-fortress var v1100-stone var v1100-normal var v1100-fire var v1100-thunder var v1150-fortress var v1150-stone var v1150-normal var v1150-fire var v1150-thunder var v1200-fortress var v1200-stone var v1200-normal var v1200-fire var v1200-thunder var v1250-fortress var v1250-stone var v1250-normal var v1250-fire var v1250-thunder var v1300-fortress var v1300-stone var v1300-normal var v1300-fire var v1300-thunder var v1350-fortress var v1350-stone var v1350-normal var v1350-fire var v1350-thunder var v1400-fortress var v1400-stone var v1400-normal var v1400-fire var v1400-thunder var v1450-fortress var v1450-stone var v1450-normal var v1450-fire var v1450-thunder var v1500-fortress var v1500-stone var v1500-normal var v1500-fire var v1500-thunder var v1550-fortress var v1550-stone var v1550-normal var v1550-fire var v1550-thunder var v1600-fortress var v1600-stone var v1600-normal var v1600-fire var v1600-thunder var v1650-fortress var v1650-stone var v1650-normal var v1650-fire var v1650-thunder var v1700-fortress var v1700-stone var v1700-normal var v1700-fire var v1700-thunder var v1750-fortress var v1750-stone var v1750-normal var v1750-fire var v1750-thunder var v1800-fortress var v1800-stone var v1800-normal var v1800-fire var v1800-thunder var v1850-fortress var v1850-stone var v1850-normal var v1850-fire var v1850-thunder var v1900-fortress var v1900-stone var v1900-normal var v1900-fire var v1900-thunder var v1950-fortress var v1950-stone var v1950-normal var v1950-fire var v1950-thunder var v2000-fortress var v2000-stone var v2000-normal var v2000-fire var v2000-thunder var v2050-fortress var v2050-stone var v2050-normal var v2050-fire var v2050-thunder var v2100-fortress var v2100-stone var v2100-normal var v2100-fire var v2100-thunder var v2150-fortress var v2150-stone var v2150-normal var v2150-fire var v2150-thunder var v2200-fortress var v2200-stone var v2200-normal var v2200-fire var v2200-thunder var v2250-fortress var v2250-stone var v2250-normal var v2250-fire var v2250-thunder var v2300-fortress var v2300-stone var v2300-normal var v2300-fire var v2300-thunder var v2350-fortress var v2350-stone var v2350-normal var v2350-fire var v2350-thunder var v2400-fortress var v2400-stone var v2400-normal var v2400-fire var v2400-thunder var v2450-fortress var v2450-stone var v2450-normal var v2450-fire var v2450-thunder var v2500-fortress var v2500-stone var v2500-normal var v2500-fire var v2500-thunder var v2550-fortress var v2550-stone var v2550-normal var v2550-fire var v2550-thunder var v2600-fortress var v2600-stone var v2600-normal var v2600-fire var v2600-thunder var v2650-fortress var v2650-stone var v2650-normal var v2650-fire var v2650-thunder var v2700-fortress var v2700-stone var v2700-normal var v2700-fire var v2700-thunder var v2750-fortress var v2750-stone var v2750-normal var v2750-fire var v2750-thunder var v2800-fortress var v2800-stone var v2800-normal var v2800-fire var v2800-thunder
+option name Bot_Beginner type combo default Auswahl var Auswahl var Aquro 700 var Aeron 700 var MASH 700 var Pyron 700 var Voltx 700 var Nexow 750 var Nexoa 750 var Nexon 750 var Nexof 750 var Nexox 750 var Boltw 800 var Bolta 800 var Boltn 800 var Boltf 800 var Boltx 800 var Cyrow 850 var Cyroa 850 var Cyron 850 var Cyrof 850 var Cyrox 850 var Dexow 900 var Dexoa 900 var Dexon 900 var Dexof 900 var Dexox 900 var Kronw 950 var Krona 950 var Kronn 950 var Kronf 950 var Kronx 950 var Vexow 1000 var Vexoa 1000 var Vexon 1000 var Vexof 1000 var Vexox 1000
+option name Bot_Fortgeschritten type combo default Auswahl var Auswahl var Ironw 1050 var Irona 1050 var Ironn 1050 var Ironf 1050 var Ironx 1050 var Torkw 1100 var Torka 1100 var Torkn 1100 var Torkf 1100 var Torkx 1100 var Rivow 1150 var Rivoa 1150 var Rivon 1150 var Rivof 1150 var Rivox 1150 var Axonw 1200 var Axona 1200 var Axonn 1200 var Axonf 1200 var Axonx 1200 var Zeniw 1250 var Zenia 1250 var Zenin 1250 var Zenif 1250 var Zenix 1250 var Orbiw 1300 var Orbia 1300 var Orbin 1300 var Orbif 1300 var Orbix 1300 var Kryow 1350 var Kryoa 1350 var Kryon 1350 var Kryof 1350 var Kryox 1350 var Rhexw 1400 var Rhexa 1400 var Rhexn 1400 var Rhexf 1400 var Rhexx 1400
+option name Bot_Vereinsspieler type combo default Auswahl var Auswahl var Talow 1450 var Taloa 1450 var Talon 1450 var Talof 1450 var Talox 1450 var Vornw 1500 var Vorna 1500 var Vornn 1500 var Vornf 1500 var Vornx 1500 var Draxw 1550 var Draxa 1550 var Draxn 1550 var Draxf 1550 var Draxx 1550 var Novaw 1600 var Novaa 1600 var Novan 1600 var Novaf 1600 var Novax 1600 var Korow 1650 var Koroa 1650 var Koron 1650 var Korof 1650 var Korox 1650 var Zentw 1700 var Zenta 1700 var Zentn 1700 var Zentf 1700 var Zentx 1700 var Hexow 1750 var Hexoa 1750 var Hexon 1750 var Hexof 1750 var Hexox 1750 var Castw 1800 var Casta 1800 var Castn 1800 var Castf 1800 var Castx 1800
+option name Bot_Amateur type combo default Auswahl var Auswahl var Rookw 1850 var Rooka 1850 var Rookn 1850 var Rookf 1850 var Rookx 1850 var Cybrw 1900 var Cybra 1900 var Cybrn 1900 var Cybrf 1900 var Cybrx 1900 var Tronw 1950 var Trona 1950 var Tronn 1950 var Tronf 1950 var Tronx 1950 var Fortw 2000 var Forta 2000 var Fortn 2000 var Fortf 2000 var Fortx 2000 var Onixw 2050 var Onixa 2050 var Onixn 2050 var Onixf 2050 var Onixx 2050 var Titaw 2100 var Titaa 2100 var Titan 2100 var Titaf 2100 var Titax 2100 var Auriw 2150 var Auria 2150 var Aurin 2150 var Aurif 2150 var Aurix 2150 var Rexow 2200 var Rexoa 2200 var Rexon 2200 var Rexof 2200 var Rexox 2200
+option name Bot_Profi type combo default Auswahl var Auswahl var Vulkw 2250 var Vulka 2250 var Vulkn 2250 var Vulkf 2250 var Vulkx 2250 var Gildw 2300 var Gilda 2300 var Gildn 2300 var Gildf 2300 var Gildx 2300 var Apexw 2350 var Apexa 2350 var Apexn 2350 var Apexf 2350 var Apexx 2350 var Pyrxw 2400 var Pyrxa 2400 var Pyrxn 2400 var Pyrxf 2400 var Pyrxx 2400 var Darkw 2450 var Darka 2450 var Darkn 2450 var Darkf 2450 var Darkx 2450 var Noblw 2500 var Nobla 2500 var Nobln 2500 var Noblf 2500 var Noblx 2500 var Regaw 2550 var Regaa 2550 var Regan 2550 var Regaf 2550 var Regax 2550 var Imprw 2600 var Impra 2600 var Imprn 2600 var Imprf 2600 var Imprx 2600 var Omniw 2650 var Omnia 2650 var Omnin 2650 var Omnif 2650 var Omnix 2650 var Ryzew 2700 var Ryzea 2700 var Ryzen 2700 var Ryzef 2700 var Ryzex 2700 var Cromw 2750 var Croma 2750 var Cromn 2750 var Cromf 2750 var Cromx 2750 var Titnw 2800 var Titna 2800 var Titnn 2800 var Titnf 2800 var Titnx 2800
+option name WeightsFile type string default <empty>
+option name Clear Hash type button
+option name ReloadWeights type button
+option name ResetWeights type button
+option name ShowWeights type button
+option name ListBots type button
+option name Material.Pawn.Mg type spin default 100 min 0 max 1600
+option name Material.Pawn.Eg type spin default 107 min 0 max 1600
+option name Material.Knight.Mg type spin default 395 min 0 max 1600
+option name Material.Knight.Eg type spin default 377 min 0 max 1600
+option name Material.Bishop.Mg type spin default 405 min 0 max 1600
+option name Material.Bishop.Eg type spin default 400 min 0 max 1600
+option name Material.Rook.Mg type spin default 595 min 0 max 1600
+option name Material.Rook.Eg type spin default 620 min 0 max 1600
+option name Material.Queen.Mg type spin default 1225 min 0 max 2000
+option name Material.Queen.Eg type spin default 1180 min 0 max 2000
+option name Pst.PawnMgAdvance type spin default 3 min -40 max 40
+option name Pst.PawnEgAdvance type spin default 6 min -40 max 40
+option name Pst.KnightCenter type spin default 10 min -40 max 40
+option name Pst.KnightRim type spin default -12 min -60 max 20
+option name Pst.BishopCenter type spin default 6 min -40 max 40
+option name Pst.BishopDiagonal type spin default 2 min -40 max 40
+option name Pst.RookRank7 type spin default 0 min -40 max 60
+option name Pst.RookFileCenter type spin default 4 min -40 max 40
+option name Pst.QueenCenter type spin default 3 min -40 max 40
+option name Pst.KingMgShelter type spin default 22 min -40 max 80
+option name Pst.KingMgCenter type spin default -12 min -60 max 40
+option name Pst.KingEgCenter type spin default 12 min -40 max 60
+option name Mobility.Knight type spin default 4 min 0 max 20
+option name Mobility.Bishop type spin default 5 min 0 max 20
+option name Mobility.Rook type spin default 2 min 0 max 20
+option name Mobility.Queen type spin default 1 min 0 max 20
+option name KingSafety.AttackUnits type spin default 100 min 0 max 400
+option name KingSafety.Saturation type spin default 256 min 64 max 4096
+option name KingSafety.PawnStorm type spin default -10 min -80 max 0
+option name KingSafety.ShieldMissing type spin default -22 min -120 max 0
+option name KingSafety.ShieldPawn type spin default 8 min 0 max 60
+option name KingSafety.OpenFileNearKing type spin default -28 min -160 max 0
+option name KingSafety.SemiOpenNearKing type spin default -14 min -160 max 0
+option name KingSafety.TropismN type spin default 12 min 0 max 60
+option name KingSafety.TropismB type spin default 10 min 0 max 60
+option name KingSafety.TropismR type spin default 8 min 0 max 60
+option name KingSafety.TropismQ type spin default 6 min 0 max 60
+option name KingSafety.SafeCheck type spin default 18 min 0 max 80
+option name KingSafety.UncastledMg type spin default -30 min -200 max 0
+option name KingSafety.KingRingAttack type spin default 6 min 0 max 40
+option name Pawns.Doubled type spin default -12 min -120 max 20
+option name Pawns.Isolated type spin default -15 min -120 max 20
+option name Pawns.Backward type spin default -8 min -120 max 20
+option name Pawns.Connected type spin default 4 min 0 max 60
+option name Pawns.PassedMg type spin default 100 min -40 max 200
+option name Pawns.PassedEg type spin default 100 min -40 max 300
+option name Pawns.Candidate type spin default 8 min 0 max 80
+option name Pawns.DoubledVsKing type spin default -18 min -120 max 20
+option name Rooks.OpenFile type spin default 25 min -40 max 160
+option name Rooks.SemiOpenFile type spin default 12 min -40 max 160
+option name Rooks.OnSeventh type spin default 8 min -40 max 120
+option name Rooks.Connected type spin default 10 min 0 max 80
+option name Rooks.Trapped type spin default -40 min -200 max 0
+option name Rooks.OpenFileVsKing type spin default 30 min -40 max 200
+option name Pieces.KnightOutpost type spin default 25 min 0 max 120
+option name Pieces.BishopPair type spin default 30 min 0 max 120
+option name Pieces.BadBishop type spin default -3 min -20 max 0
+option name Pieces.Fianchetto type spin default 12 min 0 max 80
+option name Threats.AttackedByLower type spin default 20 min 0 max 120
+option name Threats.Hanging type spin default 45 min 0 max 200
+option name Threats.Pinned type spin default 15 min 0 max 120
+option name Threats.Discovered type spin default 18 min 0 max 120
+option name Space.PerSafeSquare type spin default 8 min 0 max 40
+option name Initiative.Tempo type spin default 10 min 0 max 60
+option name Initiative.Progress type spin default 12 min 0 max 80
+option name Aggression.KingAttack type spin default 100 min 0 max 400
+option name Aggression.PawnStorm type spin default 100 min 0 max 400
+option name Aggression.Initiative type spin default 100 min 0 max 400
+option name Aggression.SacrificeTolerance type spin default 100 min 0 max 400
+option name Aggression.AvoidQueenTrade type spin default 100 min 0 max 400
+option name Complexity.Weight type spin default 100 min 0 max 400
+option name Drawish.OppositeBishops type spin default 60 min 0 max 200
+option name Drawish.RookMinorVsRook type spin default 12 min 0 max 100
+option name Drawish.RookVsMinor type spin default 20 min 0 max 100
+option name Drawish.TwoKnights type spin default 8 min 0 max 100
+option name Drawish.Insufficient type spin default 0 min 0 max 200
+option name Endgame.KingActivity type spin default 100 min 0 max 400
+option name Endgame.PassedKingProximity type spin default 100 min 0 max 400
+option name Group.Material type spin default 100 min 0 max 400
+option name Group.Pst type spin default 100 min 0 max 400
+option name Group.Mobility type spin default 100 min 0 max 400
+option name Group.KingSafety type spin default 100 min 0 max 400
+option name Group.Pawns type spin default 100 min 0 max 400
+option name Group.Rooks type spin default 100 min 0 max 400
+option name Group.Pieces type spin default 100 min 0 max 400
+option name Group.Threats type spin default 100 min 0 max 400
+option name Group.Space type spin default 100 min 0 max 400
+option name Group.Initiative type spin default 100 min 0 max 400
+option name Group.Aggression type spin default 100 min 0 max 400
+option name Group.Complexity type spin default 100 min 0 max 400
+option name Group.Drawish type spin default 100 min 0 max 400
+option name Group.Endgame type spin default 100 min 0 max 400
+option name Misc.Contempt type spin default 0 min -100 max 100
+option name Misc.MoveNoise type spin default 0 min 0 max 400
+option name Elo.KnowledgeFloor type spin default 25 min 0 max 100
+uciok
+info string Adaptive off: previous settings restored
+info string bot v700-fortress elo 700 style fortress name "Aquro 700"
+info string applied: 17 style weights, depth 2, nodes 5000, eval noise 45 cp, move noise 31 cp, blunder 11%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v700-stone elo 700 style stone name "Aeron 700"
+info string applied: 15 style weights, depth 2, nodes 5000, eval noise 45 cp, move noise 31 cp, blunder 11%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v700-normal elo 700 style normal name "MASH 700"
+info string applied: 0 style weights, depth 2, nodes 5000, eval noise 45 cp, move noise 31 cp, blunder 11%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v700-fire elo 700 style fire name "Pyron 700"
+info string applied: 15 style weights, depth 2, nodes 5000, eval noise 45 cp, move noise 31 cp, blunder 11%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v700-thunder elo 700 style thunder name "Voltx 700"
+info string applied: 17 style weights, depth 2, nodes 5000, eval noise 45 cp, move noise 31 cp, blunder 11%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v750-fortress elo 750 style fortress name "Nexow 750"
+info string applied: 17 style weights, depth 3, nodes 6092, eval noise 43 cp, move noise 30 cp, blunder 10.7%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v750-stone elo 750 style stone name "Nexoa 750"
+info string applied: 15 style weights, depth 3, nodes 6092, eval noise 43 cp, move noise 30 cp, blunder 10.7%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v750-normal elo 750 style normal name "Nexon 750"
+info string applied: 0 style weights, depth 3, nodes 6092, eval noise 43 cp, move noise 30 cp, blunder 10.7%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v750-fire elo 750 style fire name "Nexof 750"
+info string applied: 15 style weights, depth 3, nodes 6092, eval noise 43 cp, move noise 30 cp, blunder 10.7%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v750-thunder elo 750 style thunder name "Nexox 750"
+info string applied: 17 style weights, depth 3, nodes 6092, eval noise 43 cp, move noise 30 cp, blunder 10.7%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v800-fortress elo 800 style fortress name "Boltw 800"
+info string applied: 17 style weights, depth 4, nodes 7422, eval noise 41 cp, move noise 29 cp, blunder 10.3%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v800-stone elo 800 style stone name "Bolta 800"
+info string applied: 15 style weights, depth 4, nodes 7422, eval noise 41 cp, move noise 29 cp, blunder 10.3%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v800-normal elo 800 style normal name "Boltn 800"
+info string applied: 0 style weights, depth 4, nodes 7422, eval noise 41 cp, move noise 29 cp, blunder 10.3%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v800-fire elo 800 style fire name "Boltf 800"
+info string applied: 15 style weights, depth 4, nodes 7422, eval noise 41 cp, move noise 29 cp, blunder 10.3%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v800-thunder elo 800 style thunder name "Boltx 800"
+info string applied: 17 style weights, depth 4, nodes 7422, eval noise 41 cp, move noise 29 cp, blunder 10.3%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v850-fortress elo 850 style fortress name "Cyrow 850"
+info string applied: 17 style weights, depth 4, nodes 9042, eval noise 40 cp, move noise 28 cp, blunder 10%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v850-stone elo 850 style stone name "Cyroa 850"
+info string applied: 15 style weights, depth 4, nodes 9042, eval noise 40 cp, move noise 28 cp, blunder 10%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v850-normal elo 850 style normal name "Cyron 850"
+info string applied: 0 style weights, depth 4, nodes 9042, eval noise 40 cp, move noise 28 cp, blunder 10%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v850-fire elo 850 style fire name "Cyrof 850"
+info string applied: 15 style weights, depth 4, nodes 9042, eval noise 40 cp, move noise 28 cp, blunder 10%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v850-thunder elo 850 style thunder name "Cyrox 850"
+info string applied: 17 style weights, depth 4, nodes 9042, eval noise 40 cp, move noise 28 cp, blunder 10%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v900-fortress elo 900 style fortress name "Dexow 900"
+info string applied: 17 style weights, depth 5, nodes 11016, eval noise 38 cp, move noise 27 cp, blunder 9.7%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v900-stone elo 900 style stone name "Dexoa 900"
+info string applied: 15 style weights, depth 5, nodes 11016, eval noise 38 cp, move noise 27 cp, blunder 9.7%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v900-normal elo 900 style normal name "Dexon 900"
+info string applied: 0 style weights, depth 5, nodes 11016, eval noise 38 cp, move noise 27 cp, blunder 9.7%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v900-fire elo 900 style fire name "Dexof 900"
+info string applied: 15 style weights, depth 5, nodes 11016, eval noise 38 cp, move noise 27 cp, blunder 9.7%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v900-thunder elo 900 style thunder name "Dexox 900"
+info string applied: 17 style weights, depth 5, nodes 11016, eval noise 38 cp, move noise 27 cp, blunder 9.7%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v950-fortress elo 950 style fortress name "Kronw 950"
+info string applied: 17 style weights, depth 5, nodes 13421, eval noise 37 cp, move noise 26 cp, blunder 9.4%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v950-stone elo 950 style stone name "Krona 950"
+info string applied: 15 style weights, depth 5, nodes 13421, eval noise 37 cp, move noise 26 cp, blunder 9.4%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v950-normal elo 950 style normal name "Kronn 950"
+info string applied: 0 style weights, depth 5, nodes 13421, eval noise 37 cp, move noise 26 cp, blunder 9.4%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v950-fire elo 950 style fire name "Kronf 950"
+info string applied: 15 style weights, depth 5, nodes 13421, eval noise 37 cp, move noise 26 cp, blunder 9.4%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v950-thunder elo 950 style thunder name "Kronx 950"
+info string applied: 17 style weights, depth 5, nodes 13421, eval noise 37 cp, move noise 26 cp, blunder 9.4%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v1000-fortress elo 1000 style fortress name "Vexow 1000"
+info string applied: 17 style weights, depth 6, nodes 16351, eval noise 35 cp, move noise 25 cp, blunder 9.1%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v1000-stone elo 1000 style stone name "Vexoa 1000"
+info string applied: 15 style weights, depth 6, nodes 16351, eval noise 35 cp, move noise 25 cp, blunder 9.1%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v1000-normal elo 1000 style normal name "Vexon 1000"
+info string applied: 0 style weights, depth 6, nodes 16351, eval noise 35 cp, move noise 25 cp, blunder 9.1%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v1000-fire elo 1000 style fire name "Vexof 1000"
+info string applied: 15 style weights, depth 6, nodes 16351, eval noise 35 cp, move noise 25 cp, blunder 9.1%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v1000-thunder elo 1000 style thunder name "Vexox 1000"
+info string applied: 17 style weights, depth 6, nodes 16351, eval noise 35 cp, move noise 25 cp, blunder 9.1%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v1050-fortress elo 1050 style fortress name "Ironw 1050"
+info string applied: 17 style weights, depth 6, nodes 19921, eval noise 34 cp, move noise 24 cp, blunder 8.7%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v1050-stone elo 1050 style stone name "Irona 1050"
+info string applied: 15 style weights, depth 6, nodes 19921, eval noise 34 cp, move noise 24 cp, blunder 8.7%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v1050-normal elo 1050 style normal name "Ironn 1050"
+info string applied: 0 style weights, depth 6, nodes 19921, eval noise 34 cp, move noise 24 cp, blunder 8.7%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v1050-fire elo 1050 style fire name "Ironf 1050"
+info string applied: 15 style weights, depth 6, nodes 19921, eval noise 34 cp, move noise 24 cp, blunder 8.7%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v1050-thunder elo 1050 style thunder name "Ironx 1050"
+info string applied: 17 style weights, depth 6, nodes 19921, eval noise 34 cp, move noise 24 cp, blunder 8.7%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v1100-fortress elo 1100 style fortress name "Torkw 1100"
+info string applied: 17 style weights, depth 7, nodes 24270, eval noise 32 cp, move noise 23 cp, blunder 8.4%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v1100-stone elo 1100 style stone name "Torka 1100"
+info string applied: 15 style weights, depth 7, nodes 24270, eval noise 32 cp, move noise 23 cp, blunder 8.4%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v1100-normal elo 1100 style normal name "Torkn 1100"
+info string applied: 0 style weights, depth 7, nodes 24270, eval noise 32 cp, move noise 23 cp, blunder 8.4%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v1100-fire elo 1100 style fire name "Torkf 1100"
+info string applied: 15 style weights, depth 7, nodes 24270, eval noise 32 cp, move noise 23 cp, blunder 8.4%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v1100-thunder elo 1100 style thunder name "Torkx 1100"
+info string applied: 17 style weights, depth 7, nodes 24270, eval noise 32 cp, move noise 23 cp, blunder 8.4%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v1150-fortress elo 1150 style fortress name "Rivow 1150"
+info string applied: 17 style weights, depth 7, nodes 29569, eval noise 31 cp, move noise 22 cp, blunder 8.1%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v1150-stone elo 1150 style stone name "Rivoa 1150"
+info string applied: 15 style weights, depth 7, nodes 29569, eval noise 31 cp, move noise 22 cp, blunder 8.1%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v1150-normal elo 1150 style normal name "Rivon 1150"
+info string applied: 0 style weights, depth 7, nodes 29569, eval noise 31 cp, move noise 22 cp, blunder 8.1%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v1150-fire elo 1150 style fire name "Rivof 1150"
+info string applied: 15 style weights, depth 7, nodes 29569, eval noise 31 cp, move noise 22 cp, blunder 8.1%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v1150-thunder elo 1150 style thunder name "Rivox 1150"
+info string applied: 17 style weights, depth 7, nodes 29569, eval noise 31 cp, move noise 22 cp, blunder 8.1%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v1200-fortress elo 1200 style fortress name "Axonw 1200"
+info string applied: 17 style weights, depth 8, nodes 36025, eval noise 29 cp, move noise 21 cp, blunder 7.8%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v1200-stone elo 1200 style stone name "Axona 1200"
+info string applied: 15 style weights, depth 8, nodes 36025, eval noise 29 cp, move noise 21 cp, blunder 7.8%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v1200-normal elo 1200 style normal name "Axonn 1200"
+info string applied: 0 style weights, depth 8, nodes 36025, eval noise 29 cp, move noise 21 cp, blunder 7.8%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v1200-fire elo 1200 style fire name "Axonf 1200"
+info string applied: 15 style weights, depth 8, nodes 36025, eval noise 29 cp, move noise 21 cp, blunder 7.8%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v1200-thunder elo 1200 style thunder name "Axonx 1200"
+info string applied: 17 style weights, depth 8, nodes 36025, eval noise 29 cp, move noise 21 cp, blunder 7.8%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v1250-fortress elo 1250 style fortress name "Zeniw 1250"
+info string applied: 17 style weights, depth 8, nodes 43890, eval noise 28 cp, move noise 20 cp, blunder 7.5%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v1250-stone elo 1250 style stone name "Zenia 1250"
+info string applied: 15 style weights, depth 8, nodes 43890, eval noise 28 cp, move noise 20 cp, blunder 7.5%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v1250-normal elo 1250 style normal name "Zenin 1250"
+info string applied: 0 style weights, depth 8, nodes 43890, eval noise 28 cp, move noise 20 cp, blunder 7.5%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v1250-fire elo 1250 style fire name "Zenif 1250"
+info string applied: 15 style weights, depth 8, nodes 43890, eval noise 28 cp, move noise 20 cp, blunder 7.5%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v1250-thunder elo 1250 style thunder name "Zenix 1250"
+info string applied: 17 style weights, depth 8, nodes 43890, eval noise 28 cp, move noise 20 cp, blunder 7.5%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v1300-fortress elo 1300 style fortress name "Orbiw 1300"
+info string applied: 17 style weights, depth 9, nodes 53472, eval noise 27 cp, move noise 19 cp, blunder 7.2%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v1300-stone elo 1300 style stone name "Orbia 1300"
+info string applied: 15 style weights, depth 9, nodes 53472, eval noise 27 cp, move noise 19 cp, blunder 7.2%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v1300-normal elo 1300 style normal name "Orbin 1300"
+info string applied: 0 style weights, depth 9, nodes 53472, eval noise 27 cp, move noise 19 cp, blunder 7.2%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v1300-fire elo 1300 style fire name "Orbif 1300"
+info string applied: 15 style weights, depth 9, nodes 53472, eval noise 27 cp, move noise 19 cp, blunder 7.2%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v1300-thunder elo 1300 style thunder name "Orbix 1300"
+info string applied: 17 style weights, depth 9, nodes 53472, eval noise 27 cp, move noise 19 cp, blunder 7.2%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v1350-fortress elo 1350 style fortress name "Kryow 1350"
+info string applied: 17 style weights, depth 9, nodes 65147, eval noise 25 cp, move noise 18 cp, blunder 6.9%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v1350-stone elo 1350 style stone name "Kryoa 1350"
+info string applied: 15 style weights, depth 9, nodes 65147, eval noise 25 cp, move noise 18 cp, blunder 6.9%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v1350-normal elo 1350 style normal name "Kryon 1350"
+info string applied: 0 style weights, depth 9, nodes 65147, eval noise 25 cp, move noise 18 cp, blunder 6.9%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v1350-fire elo 1350 style fire name "Kryof 1350"
+info string applied: 15 style weights, depth 9, nodes 65147, eval noise 25 cp, move noise 18 cp, blunder 6.9%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v1350-thunder elo 1350 style thunder name "Kryox 1350"
+info string applied: 17 style weights, depth 9, nodes 65147, eval noise 25 cp, move noise 18 cp, blunder 6.9%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v1400-fortress elo 1400 style fortress name "Rhexw 1400"
+info string applied: 17 style weights, depth 10, nodes 79370, eval noise 24 cp, move noise 17 cp, blunder 6.6%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v1400-stone elo 1400 style stone name "Rhexa 1400"
+info string applied: 15 style weights, depth 10, nodes 79370, eval noise 24 cp, move noise 17 cp, blunder 6.6%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v1400-normal elo 1400 style normal name "Rhexn 1400"
+info string applied: 0 style weights, depth 10, nodes 79370, eval noise 24 cp, move noise 17 cp, blunder 6.6%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v1400-fire elo 1400 style fire name "Rhexf 1400"
+info string applied: 15 style weights, depth 10, nodes 79370, eval noise 24 cp, move noise 17 cp, blunder 6.6%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v1400-thunder elo 1400 style thunder name "Rhexx 1400"
+info string applied: 17 style weights, depth 10, nodes 79370, eval noise 24 cp, move noise 17 cp, blunder 6.6%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v1450-fortress elo 1450 style fortress name "Talow 1450"
+info string applied: 17 style weights, depth 10, nodes 96699, eval noise 23 cp, move noise 16 cp, blunder 6.3%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v1450-stone elo 1450 style stone name "Taloa 1450"
+info string applied: 15 style weights, depth 10, nodes 96699, eval noise 23 cp, move noise 16 cp, blunder 6.3%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v1450-normal elo 1450 style normal name "Talon 1450"
+info string applied: 0 style weights, depth 10, nodes 96699, eval noise 23 cp, move noise 16 cp, blunder 6.3%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v1450-fire elo 1450 style fire name "Talof 1450"
+info string applied: 15 style weights, depth 10, nodes 96699, eval noise 23 cp, move noise 16 cp, blunder 6.3%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v1450-thunder elo 1450 style thunder name "Talox 1450"
+info string applied: 17 style weights, depth 10, nodes 96699, eval noise 23 cp, move noise 16 cp, blunder 6.3%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v1500-fortress elo 1500 style fortress name "Vornw 1500"
+info string applied: 17 style weights, depth 11, nodes 117810, eval noise 21 cp, move noise 15 cp, blunder 6%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v1500-stone elo 1500 style stone name "Vorna 1500"
+info string applied: 15 style weights, depth 11, nodes 117810, eval noise 21 cp, move noise 15 cp, blunder 6%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v1500-normal elo 1500 style normal name "Vornn 1500"
+info string applied: 0 style weights, depth 11, nodes 117810, eval noise 21 cp, move noise 15 cp, blunder 6%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v1500-fire elo 1500 style fire name "Vornf 1500"
+info string applied: 15 style weights, depth 11, nodes 117810, eval noise 21 cp, move noise 15 cp, blunder 6%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v1500-thunder elo 1500 style thunder name "Vornx 1500"
+info string applied: 17 style weights, depth 11, nodes 117810, eval noise 21 cp, move noise 15 cp, blunder 6%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v1550-fortress elo 1550 style fortress name "Draxw 1550"
+info string applied: 17 style weights, depth 11, nodes 143531, eval noise 20 cp, move noise 14 cp, blunder 5.8%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v1550-stone elo 1550 style stone name "Draxa 1550"
+info string applied: 15 style weights, depth 11, nodes 143531, eval noise 20 cp, move noise 14 cp, blunder 5.8%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v1550-normal elo 1550 style normal name "Draxn 1550"
+info string applied: 0 style weights, depth 11, nodes 143531, eval noise 20 cp, move noise 14 cp, blunder 5.8%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v1550-fire elo 1550 style fire name "Draxf 1550"
+info string applied: 15 style weights, depth 11, nodes 143531, eval noise 20 cp, move noise 14 cp, blunder 5.8%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v1550-thunder elo 1550 style thunder name "Draxx 1550"
+info string applied: 17 style weights, depth 11, nodes 143531, eval noise 20 cp, move noise 14 cp, blunder 5.8%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v1600-fortress elo 1600 style fortress name "Novaw 1600"
+info string applied: 17 style weights, depth 12, nodes 174868, eval noise 19 cp, move noise 14 cp, blunder 5.5%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v1600-stone elo 1600 style stone name "Novaa 1600"
+info string applied: 15 style weights, depth 12, nodes 174868, eval noise 19 cp, move noise 14 cp, blunder 5.5%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v1600-normal elo 1600 style normal name "Novan 1600"
+info string applied: 0 style weights, depth 12, nodes 174868, eval noise 19 cp, move noise 14 cp, blunder 5.5%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v1600-fire elo 1600 style fire name "Novaf 1600"
+info string applied: 15 style weights, depth 12, nodes 174868, eval noise 19 cp, move noise 14 cp, blunder 5.5%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v1600-thunder elo 1600 style thunder name "Novax 1600"
+info string applied: 17 style weights, depth 12, nodes 174868, eval noise 19 cp, move noise 14 cp, blunder 5.5%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v1650-fortress elo 1650 style fortress name "Korow 1650"
+info string applied: 17 style weights, depth 12, nodes 213046, eval noise 18 cp, move noise 13 cp, blunder 5.2%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v1650-stone elo 1650 style stone name "Koroa 1650"
+info string applied: 15 style weights, depth 12, nodes 213046, eval noise 18 cp, move noise 13 cp, blunder 5.2%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v1650-normal elo 1650 style normal name "Koron 1650"
+info string applied: 0 style weights, depth 12, nodes 213046, eval noise 18 cp, move noise 13 cp, blunder 5.2%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v1650-fire elo 1650 style fire name "Korof 1650"
+info string applied: 15 style weights, depth 12, nodes 213046, eval noise 18 cp, move noise 13 cp, blunder 5.2%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v1650-thunder elo 1650 style thunder name "Korox 1650"
+info string applied: 17 style weights, depth 12, nodes 213046, eval noise 18 cp, move noise 13 cp, blunder 5.2%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v1700-fortress elo 1700 style fortress name "Zentw 1700"
+info string applied: 17 style weights, depth 13, nodes 259559, eval noise 17 cp, move noise 12 cp, blunder 4.9%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v1700-stone elo 1700 style stone name "Zenta 1700"
+info string applied: 15 style weights, depth 13, nodes 259559, eval noise 17 cp, move noise 12 cp, blunder 4.9%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v1700-normal elo 1700 style normal name "Zentn 1700"
+info string applied: 0 style weights, depth 13, nodes 259559, eval noise 17 cp, move noise 12 cp, blunder 4.9%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v1700-fire elo 1700 style fire name "Zentf 1700"
+info string applied: 15 style weights, depth 13, nodes 259559, eval noise 17 cp, move noise 12 cp, blunder 4.9%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v1700-thunder elo 1700 style thunder name "Zentx 1700"
+info string applied: 17 style weights, depth 13, nodes 259559, eval noise 17 cp, move noise 12 cp, blunder 4.9%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v1750-fortress elo 1750 style fortress name "Hexow 1750"
+info string applied: 17 style weights, depth 13, nodes 316228, eval noise 16 cp, move noise 11 cp, blunder 4.6%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v1750-stone elo 1750 style stone name "Hexoa 1750"
+info string applied: 15 style weights, depth 13, nodes 316228, eval noise 16 cp, move noise 11 cp, blunder 4.6%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v1750-normal elo 1750 style normal name "Hexon 1750"
+info string applied: 0 style weights, depth 13, nodes 316228, eval noise 16 cp, move noise 11 cp, blunder 4.6%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v1750-fire elo 1750 style fire name "Hexof 1750"
+info string applied: 15 style weights, depth 13, nodes 316228, eval noise 16 cp, move noise 11 cp, blunder 4.6%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v1750-thunder elo 1750 style thunder name "Hexox 1750"
+info string applied: 17 style weights, depth 13, nodes 316228, eval noise 16 cp, move noise 11 cp, blunder 4.6%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v1800-fortress elo 1800 style fortress name "Castw 1800"
+info string applied: 17 style weights, depth 14, nodes 385268, eval noise 15 cp, move noise 11 cp, blunder 4.4%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v1800-stone elo 1800 style stone name "Casta 1800"
+info string applied: 15 style weights, depth 14, nodes 385268, eval noise 15 cp, move noise 11 cp, blunder 4.4%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v1800-normal elo 1800 style normal name "Castn 1800"
+info string applied: 0 style weights, depth 14, nodes 385268, eval noise 15 cp, move noise 11 cp, blunder 4.4%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v1800-fire elo 1800 style fire name "Castf 1800"
+info string applied: 15 style weights, depth 14, nodes 385268, eval noise 15 cp, move noise 11 cp, blunder 4.4%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v1800-thunder elo 1800 style thunder name "Castx 1800"
+info string applied: 17 style weights, depth 14, nodes 385268, eval noise 15 cp, move noise 11 cp, blunder 4.4%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v1850-fortress elo 1850 style fortress name "Rookw 1850"
+info string applied: 17 style weights, depth 14, nodes 469382, eval noise 13 cp, move noise 9 cp, blunder 4.1%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v1850-stone elo 1850 style stone name "Rooka 1850"
+info string applied: 15 style weights, depth 14, nodes 469382, eval noise 13 cp, move noise 9 cp, blunder 4.1%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v1850-normal elo 1850 style normal name "Rookn 1850"
+info string applied: 0 style weights, depth 14, nodes 469382, eval noise 13 cp, move noise 9 cp, blunder 4.1%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v1850-fire elo 1850 style fire name "Rookf 1850"
+info string applied: 15 style weights, depth 14, nodes 469382, eval noise 13 cp, move noise 9 cp, blunder 4.1%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v1850-thunder elo 1850 style thunder name "Rookx 1850"
+info string applied: 17 style weights, depth 14, nodes 469382, eval noise 13 cp, move noise 9 cp, blunder 4.1%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v1900-fortress elo 1900 style fortress name "Cybrw 1900"
+info string applied: 17 style weights, depth 14, nodes 571860, eval noise 12 cp, move noise 9 cp, blunder 3.9%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v1900-stone elo 1900 style stone name "Cybra 1900"
+info string applied: 15 style weights, depth 14, nodes 571860, eval noise 12 cp, move noise 9 cp, blunder 3.9%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v1900-normal elo 1900 style normal name "Cybrn 1900"
+info string applied: 0 style weights, depth 14, nodes 571860, eval noise 12 cp, move noise 9 cp, blunder 3.9%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v1900-fire elo 1900 style fire name "Cybrf 1900"
+info string applied: 15 style weights, depth 14, nodes 571860, eval noise 12 cp, move noise 9 cp, blunder 3.9%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v1900-thunder elo 1900 style thunder name "Cybrx 1900"
+info string applied: 17 style weights, depth 14, nodes 571860, eval noise 12 cp, move noise 9 cp, blunder 3.9%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v1950-fortress elo 1950 style fortress name "Tronw 1950"
+info string applied: 17 style weights, depth 15, nodes 696712, eval noise 11 cp, move noise 8 cp, blunder 3.6%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v1950-stone elo 1950 style stone name "Trona 1950"
+info string applied: 15 style weights, depth 15, nodes 696712, eval noise 11 cp, move noise 8 cp, blunder 3.6%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v1950-normal elo 1950 style normal name "Tronn 1950"
+info string applied: 0 style weights, depth 15, nodes 696712, eval noise 11 cp, move noise 8 cp, blunder 3.6%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v1950-fire elo 1950 style fire name "Tronf 1950"
+info string applied: 15 style weights, depth 15, nodes 696712, eval noise 11 cp, move noise 8 cp, blunder 3.6%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v1950-thunder elo 1950 style thunder name "Tronx 1950"
+info string applied: 17 style weights, depth 15, nodes 696712, eval noise 11 cp, move noise 8 cp, blunder 3.6%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v2000-fortress elo 2000 style fortress name "Fortw 2000"
+info string applied: 17 style weights, depth 15, nodes 848822, eval noise 11 cp, move noise 8 cp, blunder 3.4%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v2000-stone elo 2000 style stone name "Forta 2000"
+info string applied: 15 style weights, depth 15, nodes 848822, eval noise 11 cp, move noise 8 cp, blunder 3.4%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v2000-normal elo 2000 style normal name "Fortn 2000"
+info string applied: 0 style weights, depth 15, nodes 848822, eval noise 11 cp, move noise 8 cp, blunder 3.4%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v2000-fire elo 2000 style fire name "Fortf 2000"
+info string applied: 15 style weights, depth 15, nodes 848822, eval noise 11 cp, move noise 8 cp, blunder 3.4%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v2000-thunder elo 2000 style thunder name "Fortx 2000"
+info string applied: 17 style weights, depth 15, nodes 848822, eval noise 11 cp, move noise 8 cp, blunder 3.4%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v2050-fortress elo 2050 style fortress name "Onixw 2050"
+info string applied: 17 style weights, depth 16, nodes 1034142, eval noise 10 cp, move noise 7 cp, blunder 3.1%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v2050-stone elo 2050 style stone name "Onixa 2050"
+info string applied: 15 style weights, depth 16, nodes 1034142, eval noise 10 cp, move noise 7 cp, blunder 3.1%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v2050-normal elo 2050 style normal name "Onixn 2050"
+info string applied: 0 style weights, depth 16, nodes 1034142, eval noise 10 cp, move noise 7 cp, blunder 3.1%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v2050-fire elo 2050 style fire name "Onixf 2050"
+info string applied: 15 style weights, depth 16, nodes 1034142, eval noise 10 cp, move noise 7 cp, blunder 3.1%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v2050-thunder elo 2050 style thunder name "Onixx 2050"
+info string applied: 17 style weights, depth 16, nodes 1034142, eval noise 10 cp, move noise 7 cp, blunder 3.1%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v2100-fortress elo 2100 style fortress name "Titaw 2100"
+info string applied: 17 style weights, depth 16, nodes 1259921, eval noise 9 cp, move noise 6 cp, blunder 2.9%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v2100-stone elo 2100 style stone name "Titaa 2100"
+info string applied: 15 style weights, depth 16, nodes 1259921, eval noise 9 cp, move noise 6 cp, blunder 2.9%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v2100-normal elo 2100 style normal name "Titan 2100"
+info string applied: 0 style weights, depth 16, nodes 1259921, eval noise 9 cp, move noise 6 cp, blunder 2.9%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v2100-fire elo 2100 style fire name "Titaf 2100"
+info string applied: 15 style weights, depth 16, nodes 1259921, eval noise 9 cp, move noise 6 cp, blunder 2.9%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v2100-thunder elo 2100 style thunder name "Titax 2100"
+info string applied: 17 style weights, depth 16, nodes 1259921, eval noise 9 cp, move noise 6 cp, blunder 2.9%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v2150-fortress elo 2150 style fortress name "Auriw 2150"
+info string applied: 17 style weights, depth 17, nodes 1534994, eval noise 8 cp, move noise 6 cp, blunder 2.6%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v2150-stone elo 2150 style stone name "Auria 2150"
+info string applied: 15 style weights, depth 17, nodes 1534994, eval noise 8 cp, move noise 6 cp, blunder 2.6%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v2150-normal elo 2150 style normal name "Aurin 2150"
+info string applied: 0 style weights, depth 17, nodes 1534994, eval noise 8 cp, move noise 6 cp, blunder 2.6%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v2150-fire elo 2150 style fire name "Aurif 2150"
+info string applied: 15 style weights, depth 17, nodes 1534994, eval noise 8 cp, move noise 6 cp, blunder 2.6%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v2150-thunder elo 2150 style thunder name "Aurix 2150"
+info string applied: 17 style weights, depth 17, nodes 1534994, eval noise 8 cp, move noise 6 cp, blunder 2.6%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v2200-fortress elo 2200 style fortress name "Rexow 2200"
+info string applied: 17 style weights, depth 17, nodes 1870122, eval noise 7 cp, move noise 5 cp, blunder 2.4%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v2200-stone elo 2200 style stone name "Rexoa 2200"
+info string applied: 15 style weights, depth 17, nodes 1870122, eval noise 7 cp, move noise 5 cp, blunder 2.4%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v2200-normal elo 2200 style normal name "Rexon 2200"
+info string applied: 0 style weights, depth 17, nodes 1870122, eval noise 7 cp, move noise 5 cp, blunder 2.4%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v2200-fire elo 2200 style fire name "Rexof 2200"
+info string applied: 15 style weights, depth 17, nodes 1870122, eval noise 7 cp, move noise 5 cp, blunder 2.4%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v2200-thunder elo 2200 style thunder name "Rexox 2200"
+info string applied: 17 style weights, depth 17, nodes 1870122, eval noise 7 cp, move noise 5 cp, blunder 2.4%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v2250-fortress elo 2250 style fortress name "Vulkw 2250"
+info string applied: 17 style weights, depth 17, nodes 2278418, eval noise 6 cp, move noise 5 cp, blunder 2.2%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v2250-stone elo 2250 style stone name "Vulka 2250"
+info string applied: 15 style weights, depth 17, nodes 2278418, eval noise 6 cp, move noise 5 cp, blunder 2.2%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v2250-normal elo 2250 style normal name "Vulkn 2250"
+info string applied: 0 style weights, depth 17, nodes 2278418, eval noise 6 cp, move noise 5 cp, blunder 2.2%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v2250-fire elo 2250 style fire name "Vulkf 2250"
+info string applied: 15 style weights, depth 17, nodes 2278418, eval noise 6 cp, move noise 5 cp, blunder 2.2%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v2250-thunder elo 2250 style thunder name "Vulkx 2250"
+info string applied: 17 style weights, depth 17, nodes 2278418, eval noise 6 cp, move noise 5 cp, blunder 2.2%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v2300-fortress elo 2300 style fortress name "Gildw 2300"
+info string applied: 17 style weights, depth 18, nodes 2775854, eval noise 6 cp, move noise 4 cp, blunder 2%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v2300-stone elo 2300 style stone name "Gilda 2300"
+info string applied: 15 style weights, depth 18, nodes 2775854, eval noise 6 cp, move noise 4 cp, blunder 2%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v2300-normal elo 2300 style normal name "Gildn 2300"
+info string applied: 0 style weights, depth 18, nodes 2775854, eval noise 6 cp, move noise 4 cp, blunder 2%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v2300-fire elo 2300 style fire name "Gildf 2300"
+info string applied: 15 style weights, depth 18, nodes 2775854, eval noise 6 cp, move noise 4 cp, blunder 2%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v2300-thunder elo 2300 style thunder name "Gildx 2300"
+info string applied: 17 style weights, depth 18, nodes 2775854, eval noise 6 cp, move noise 4 cp, blunder 2%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v2350-fortress elo 2350 style fortress name "Apexw 2350"
+info string applied: 17 style weights, depth 18, nodes 3381894, eval noise 5 cp, move noise 4 cp, blunder 1.7%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v2350-stone elo 2350 style stone name "Apexa 2350"
+info string applied: 15 style weights, depth 18, nodes 3381894, eval noise 5 cp, move noise 4 cp, blunder 1.7%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v2350-normal elo 2350 style normal name "Apexn 2350"
+info string applied: 0 style weights, depth 18, nodes 3381894, eval noise 5 cp, move noise 4 cp, blunder 1.7%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v2350-fire elo 2350 style fire name "Apexf 2350"
+info string applied: 15 style weights, depth 18, nodes 3381894, eval noise 5 cp, move noise 4 cp, blunder 1.7%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v2350-thunder elo 2350 style thunder name "Apexx 2350"
+info string applied: 17 style weights, depth 18, nodes 3381894, eval noise 5 cp, move noise 4 cp, blunder 1.7%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v2400-fortress elo 2400 style fortress name "Pyrxw 2400"
+info string applied: 17 style weights, depth 19, nodes 4120248, eval noise 4 cp, move noise 3 cp, blunder 1.5%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v2400-stone elo 2400 style stone name "Pyrxa 2400"
+info string applied: 15 style weights, depth 19, nodes 4120248, eval noise 4 cp, move noise 3 cp, blunder 1.5%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v2400-normal elo 2400 style normal name "Pyrxn 2400"
+info string applied: 0 style weights, depth 19, nodes 4120248, eval noise 4 cp, move noise 3 cp, blunder 1.5%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v2400-fire elo 2400 style fire name "Pyrxf 2400"
+info string applied: 15 style weights, depth 19, nodes 4120248, eval noise 4 cp, move noise 3 cp, blunder 1.5%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v2400-thunder elo 2400 style thunder name "Pyrxx 2400"
+info string applied: 17 style weights, depth 19, nodes 4120248, eval noise 4 cp, move noise 3 cp, blunder 1.5%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v2450-fortress elo 2450 style fortress name "Darkw 2450"
+info string applied: 17 style weights, depth 19, nodes 5019803, eval noise 4 cp, move noise 3 cp, blunder 1.3%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v2450-stone elo 2450 style stone name "Darka 2450"
+info string applied: 15 style weights, depth 19, nodes 5019803, eval noise 4 cp, move noise 3 cp, blunder 1.3%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v2450-normal elo 2450 style normal name "Darkn 2450"
+info string applied: 0 style weights, depth 19, nodes 5019803, eval noise 4 cp, move noise 3 cp, blunder 1.3%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v2450-fire elo 2450 style fire name "Darkf 2450"
+info string applied: 15 style weights, depth 19, nodes 5019803, eval noise 4 cp, move noise 3 cp, blunder 1.3%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v2450-thunder elo 2450 style thunder name "Darkx 2450"
+info string applied: 17 style weights, depth 19, nodes 5019803, eval noise 4 cp, move noise 3 cp, blunder 1.3%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v2500-fortress elo 2500 style fortress name "Noblw 2500"
+info string applied: 17 style weights, depth 20, nodes 6115754, eval noise 3 cp, move noise 2 cp, blunder 1.2%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v2500-stone elo 2500 style stone name "Nobla 2500"
+info string applied: 15 style weights, depth 20, nodes 6115754, eval noise 3 cp, move noise 2 cp, blunder 1.2%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v2500-normal elo 2500 style normal name "Nobln 2500"
+info string applied: 0 style weights, depth 20, nodes 6115754, eval noise 3 cp, move noise 2 cp, blunder 1.2%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v2500-fire elo 2500 style fire name "Noblf 2500"
+info string applied: 15 style weights, depth 20, nodes 6115754, eval noise 3 cp, move noise 2 cp, blunder 1.2%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v2500-thunder elo 2500 style thunder name "Noblx 2500"
+info string applied: 17 style weights, depth 20, nodes 6115754, eval noise 3 cp, move noise 2 cp, blunder 1.2%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v2550-fortress elo 2550 style fortress name "Regaw 2550"
+info string applied: 17 style weights, depth 20, nodes 7450979, eval noise 3 cp, move noise 2 cp, blunder 1%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v2550-stone elo 2550 style stone name "Regaa 2550"
+info string applied: 15 style weights, depth 20, nodes 7450979, eval noise 3 cp, move noise 2 cp, blunder 1%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v2550-normal elo 2550 style normal name "Regan 2550"
+info string applied: 0 style weights, depth 20, nodes 7450979, eval noise 3 cp, move noise 2 cp, blunder 1%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v2550-fire elo 2550 style fire name "Regaf 2550"
+info string applied: 15 style weights, depth 20, nodes 7450979, eval noise 3 cp, move noise 2 cp, blunder 1%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v2550-thunder elo 2550 style thunder name "Regax 2550"
+info string applied: 17 style weights, depth 20, nodes 7450979, eval noise 3 cp, move noise 2 cp, blunder 1%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v2600-fortress elo 2600 style fortress name "Imprw 2600"
+info string applied: 17 style weights, depth 20, nodes 9077717, eval noise 2 cp, move noise 2 cp, blunder 0.8%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v2600-stone elo 2600 style stone name "Impra 2600"
+info string applied: 15 style weights, depth 20, nodes 9077717, eval noise 2 cp, move noise 2 cp, blunder 0.8%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v2600-normal elo 2600 style normal name "Imprn 2600"
+info string applied: 0 style weights, depth 20, nodes 9077717, eval noise 2 cp, move noise 2 cp, blunder 0.8%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v2600-fire elo 2600 style fire name "Imprf 2600"
+info string applied: 15 style weights, depth 20, nodes 9077717, eval noise 2 cp, move noise 2 cp, blunder 0.8%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v2600-thunder elo 2600 style thunder name "Imprx 2600"
+info string applied: 17 style weights, depth 20, nodes 9077717, eval noise 2 cp, move noise 2 cp, blunder 0.8%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v2650-fortress elo 2650 style fortress name "Omniw 2650"
+info string applied: 17 style weights, depth 21, nodes 11059615, eval noise 2 cp, move noise 1 cp, blunder 0.6%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v2650-stone elo 2650 style stone name "Omnia 2650"
+info string applied: 15 style weights, depth 21, nodes 11059615, eval noise 2 cp, move noise 1 cp, blunder 0.6%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v2650-normal elo 2650 style normal name "Omnin 2650"
+info string applied: 0 style weights, depth 21, nodes 11059615, eval noise 2 cp, move noise 1 cp, blunder 0.6%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v2650-fire elo 2650 style fire name "Omnif 2650"
+info string applied: 15 style weights, depth 21, nodes 11059615, eval noise 2 cp, move noise 1 cp, blunder 0.6%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v2650-thunder elo 2650 style thunder name "Omnix 2650"
+info string applied: 17 style weights, depth 21, nodes 11059615, eval noise 2 cp, move noise 1 cp, blunder 0.6%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v2700-fortress elo 2700 style fortress name "Ryzew 2700"
+info string applied: 17 style weights, depth 21, nodes 13474211, eval noise 2 cp, move noise 1 cp, blunder 0.5%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v2700-stone elo 2700 style stone name "Ryzea 2700"
+info string applied: 15 style weights, depth 21, nodes 13474211, eval noise 2 cp, move noise 1 cp, blunder 0.5%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v2700-normal elo 2700 style normal name "Ryzen 2700"
+info string applied: 0 style weights, depth 21, nodes 13474211, eval noise 2 cp, move noise 1 cp, blunder 0.5%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v2700-fire elo 2700 style fire name "Ryzef 2700"
+info string applied: 15 style weights, depth 21, nodes 13474211, eval noise 2 cp, move noise 1 cp, blunder 0.5%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v2700-thunder elo 2700 style thunder name "Ryzex 2700"
+info string applied: 17 style weights, depth 21, nodes 13474211, eval noise 2 cp, move noise 1 cp, blunder 0.5%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v2750-fortress elo 2750 style fortress name "Cromw 2750"
+info string applied: 17 style weights, depth 22, nodes 16415974, eval noise 1 cp, move noise 1 cp, blunder 0.4%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v2750-stone elo 2750 style stone name "Croma 2750"
+info string applied: 15 style weights, depth 22, nodes 16415974, eval noise 1 cp, move noise 1 cp, blunder 0.4%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v2750-normal elo 2750 style normal name "Cromn 2750"
+info string applied: 0 style weights, depth 22, nodes 16415974, eval noise 1 cp, move noise 1 cp, blunder 0.4%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v2750-fire elo 2750 style fire name "Cromf 2750"
+info string applied: 15 style weights, depth 22, nodes 16415974, eval noise 1 cp, move noise 1 cp, blunder 0.4%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v2750-thunder elo 2750 style thunder name "Cromx 2750"
+info string applied: 17 style weights, depth 22, nodes 16415974, eval noise 1 cp, move noise 1 cp, blunder 0.4%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v2800-fortress elo 2800 style fortress name "Titnw 2800"
+info string applied: 17 style weights, depth 22, nodes 20000000, eval noise 1 cp, move noise 1 cp, blunder 0.3%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v2800-stone elo 2800 style stone name "Titna 2800"
+info string applied: 15 style weights, depth 22, nodes 20000000, eval noise 1 cp, move noise 1 cp, blunder 0.3%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v2800-normal elo 2800 style normal name "Titnn 2800"
+info string applied: 0 style weights, depth 22, nodes 20000000, eval noise 1 cp, move noise 1 cp, blunder 0.3%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v2800-fire elo 2800 style fire name "Titnf 2800"
+info string applied: 15 style weights, depth 22, nodes 20000000, eval noise 1 cp, move noise 1 cp, blunder 0.3%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+info string Adaptive off: previous settings restored
+info string bot v2800-thunder elo 2800 style thunder name "Titnx 2800"
+info string applied: 17 style weights, depth 22, nodes 20000000, eval noise 1 cp, move noise 1 cp, blunder 0.3%
+info string Adaptive on: full strength, five candidates, fixed attack profile, hash 32768 KiB, threads 1
+readyok

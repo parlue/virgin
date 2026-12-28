@@ -1,0 +1,13 @@
+﻿Virgin Phoenix / BeatVirgin-Anzeigenamen / lokal vorbereiteter Teststand
+
+Botnamen aus BeatVirgin app/src/main/assets/bots/icons/names.txt,
+Anzeigelogik Bots.kt, BotCatalog.all. Beispiel: Aquro 700, Aeron 700,
+MASH 700, Pyron 700, Voltx 700.
+Alle 215 Anzeigenamen mit ihren bestehenden Engine-IDs verknuepft.
+Spielstaerke, Stil und Engine-Binary unveraendert. Adaptive bleibt Standard.
+Menuegruppen: Bot_Beginner, Bot_Fortgeschritten, Bot_Vereinsspieler,
+Bot_Amateur und Bot_Profi, nach den im Phoenix-Chat bestaetigten Grenzen.
+Die App nutzt teilweise andere Gruppenbezeichnungen (Turnierspieler/Meister).
+Alle 215 Auswahlen im Host getestet; Anzeige am Phoenix noch zu pruefen.
+Kurzer Spieltest des bisherigen Stands am Gen1 5.02D laut Nutzer erfolgreich. Neue Anzeigenamen am Phoenix noch zu pruefen.
+
